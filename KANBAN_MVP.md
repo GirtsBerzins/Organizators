@@ -27,15 +27,23 @@
 - [x] V6: Atbilstība `AGENTS.md` (`do_now`, `energy_level`, sorting; atjaunināt ekrānus, ja mainās loģika) — balss tikai papildina tekstu; šķirošana paliek vednim
 - [x] V7: Pirms merge: `npx tsc --noEmit`; bez jaunām cietām UI virknēm (`en` / `lv` / `ru`)
 
+### Paralēls: balss — servera pipeline (nākamais, ceļa karte)
+- Detalizēti: **`docs/VOICE_SERVER_PIPELINE.md`** (Storage → queue → Edge → backoff/cron → Realtime → items).
+- [ ] SV0: Shēma — `voice-dumps` bucket + RLS; `pending_voice_jobs`; atjaunināt `PRIVACY_POLICY` (balss faili Storage)
+- [ ] SV1: Klients — nepārtraukts ieraksts, augšupielāde Storage, job ieraksts (pēc Auth / anon stratēģijas)
+- [ ] SV2: Edge — apstrāde no Storage, Gemini + JSON shēma (G2), servera backoff + jitter
+- [ ] SV3: Scheduled retry `failed_retry`; žurnāli
+- [ ] SV4: Realtime + Inbox status UI (“Processing…”), bez 429 rādīšanas lietotājam
+
 ### Paralēls: balss + Gemini (fāze 2)
-- [x] G1: Apstiprināt Gemini Flash audio API (formāts, max garums, reģions) — implementēts Edge: `gemini-2.0-flash` → fallback `gemini-1.5-flash`
+- [x] G1: Apstiprināt Gemini Flash audio API — Edge: `gemini-2.0-flash-*` ķēde (bez novecojuša 1.5 nosaukuma)
 - [ ] G2: Servera prompts + JSON shēma (`title`, `energy_level`, `type`) + validācija + fallback
 - [ ] G3: Izmaksas / kvotas: logging, limits
 - [ ] G4: Inbox UI: “Voice Pulse” poga (saskaņā ar tumšo UI)
 - [ ] G5: Pēc izvēles: `PRIVACY_POLICY.md` konkrēts punkts par Gemini
 
 ## In Progress
-- [ ] P4: Balss + Gemini fāze 2 (G2–G5: JSON struktūra, kvotas, Voice Pulse UI, privātuma precizējums)
+- [ ] P4: Balss — **servera pipeline** (`docs/VOICE_SERVER_PIPELINE.md`, SV0–SV4) + G2–G5 (JSON, UI, privātums)
 - [ ] P1: Validate Sorting Wizard edge cases (all branch combinations)
 - [ ] P2: Improve Do Now timer UX (auto-countdown + completion sound)
 - [ ] P3: Full hardcoded-text audit across all remaining UI files
@@ -64,3 +72,4 @@
 - [x] D14: README progress table added and aligned with current state
 - [x] D15: Juridiskie melnraksti `docs/PRIVACY_POLICY.md` + `docs/TERMS_OF_USE.md` (pirms publicēšanas — jurists)
 - [x] D16: Inbox balss ievade (`expo-av` + `expo-file-system/legacy`) → `supabase/functions/transcribe` (Gemini), transkripts Inbox laukā
+- [x] D17: Ceļa karte balss servera pipeline (`docs/VOICE_SERVER_PIPELINE.md`) + SV0–SV4 backlog; `CLAUDE.md` atsauce
