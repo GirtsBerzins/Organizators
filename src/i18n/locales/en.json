@@ -60,6 +60,9 @@
     "voiceUnsupportedTitle": "Not available",
     "voiceUnsupportedBody": "Voice capture is supported on iOS and Android only.",
     "voiceQuotaBody": "Google Gemini quota or rate limit was reached. Check your plan and billing in Google AI Studio, or wait and try again. See: https://ai.google.dev/gemini-api/docs/rate-limits",
+    "voiceSegmentHint": "Longer speech is split into ~20s segments before sending (fewer spikes to the API).",
+    "voiceProcessingPart": "Transcribing part {{current}} / {{total}}…",
+    "voiceRetryWait": "Rate limit hit, pausing briefly and retrying…",
     "triggers": {
       "work": "Work",
       "home": "Home",

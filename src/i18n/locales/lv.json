@@ -60,6 +60,9 @@
     "voiceUnsupportedTitle": "Nav pieejams",
     "voiceUnsupportedBody": "Balss ievade darbojas tikai iOS un Android.",
     "voiceQuotaBody": "Sasniegts Google Gemini kvotas vai pieprasījumu limits. Pārbaudi plānu un norēķinus Google AI Studio vai pagaidi un mēģini vēlreiz. Skat.: https://ai.google.dev/gemini-api/docs/rate-limits",
+    "voiceSegmentHint": "Garāka runa tiek sadalīta ~20 s segmentos pirms nosūtīšanas (mazāki vienreizējie pieprasījumi).",
+    "voiceProcessingPart": "Transkribē daļu {{current}} no {{total}}…",
+    "voiceRetryWait": "Īslaicīgs limits — uzgaidu un mēģinu vēlreiz…",
     "triggers": {
       "work": "Darbs",
       "home": "Māja",

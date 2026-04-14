@@ -113,9 +113,12 @@ export default function InboxScreen() {
       {voice.supported ? (
         <View style={{ gap: 6 }}>
           {voice.phase === 'recording' ? (
-            <Button title={t('inbox.voiceStop')} onPress={voice.stopAndTranscribe} color="#b91c1c" />
+            <View style={{ gap: 4 }}>
+              <Button title={t('inbox.voiceStop')} onPress={voice.stopAndTranscribe} color="#b91c1c" />
+              <Text style={{ color: '#6b7280', fontSize: 12 }}>{t('inbox.voiceSegmentHint')}</Text>
+            </View>
           ) : voice.phase === 'transcribing' ? (
-            <Text style={{ color: '#9fa0a6' }}>{t('inbox.voiceTranscribing')}</Text>
+            <Text style={{ color: '#9fa0a6' }}>{voice.voiceProgressLine ?? t('inbox.voiceTranscribing')}</Text>
           ) : (
             <Button title={t('inbox.voiceStart')} onPress={voice.startRecording} />
           )}

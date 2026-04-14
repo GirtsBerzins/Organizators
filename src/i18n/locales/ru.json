@@ -60,6 +60,9 @@
     "voiceUnsupportedTitle": "Недоступно",
     "voiceUnsupportedBody": "Голос доступен только на iOS и Android.",
     "voiceQuotaBody": "Достигнут лимит квоты или частоты Google Gemini. Проверьте план и оплату в Google AI Studio или подождите и повторите. См.: https://ai.google.dev/gemini-api/docs/rate-limits",
+    "voiceSegmentHint": "Длинная речь делится на сегменты ~20 с перед отправкой (меньше пиковой нагрузки на API).",
+    "voiceProcessingPart": "Расшифровка части {{current}} из {{total}}…",
+    "voiceRetryWait": "Лимит запросов — короткая пауза и повтор…",
     "triggers": {
       "work": "Работа",
       "home": "Дом",
