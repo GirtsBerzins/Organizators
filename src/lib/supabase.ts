@@ -12,3 +12,8 @@ export const supabase = createClient(
   supabaseUrl ?? 'https://placeholder.supabase.co',
   supabaseAnonKey ?? 'placeholder-anon-key',
 );
+
+export function isSupabaseConfigured(): boolean {
+  const url = process.env.EXPO_PUBLIC_SUPABASE_URL;
+  return Boolean(url && !url.includes('placeholder.supabase.co'));
+}

@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import { Alert, Button, TextInput, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { Screen } from '../../src/components/Screen';
@@ -8,8 +8,10 @@ import { useAppStore } from '../../src/store/useAppStore';
 export default function TodayScreen() {
   const { t } = useTranslation();
   const [nextAction, setNextAction] = useState('');
-  const items = useAppStore((s) =>
-    s.items.filter((item) => item.bucket === 'today' && item.status === 'active'),
+  const allItems = useAppStore((s) => s.items);
+  const items = useMemo(
+    () => allItems.filter((item) => item.bucket === 'today' && item.status === 'active'),
+    [allItems],
   );
   const completeTodayTask = useAppStore((s) => s.completeTodayTask);
   const setItemEnergyLevel = useAppStore((s) => s.setItemEnergyLevel);

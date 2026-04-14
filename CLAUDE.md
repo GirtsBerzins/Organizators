@@ -26,6 +26,9 @@ Organizators is a GTD productivity app built with Expo React Native and Supabase
 - System locale is default; manual override exists in Settings.
 
 ## Important Files
+- `KANBAN_MVP.md` - project backlog, parallel work tracks, Done log. **Agents:** when you finish work that matches an open item here, mark it `- [x]` (or add a `Done` line) in the same change — single source of truth for tasks.
+- `supabase/functions/transcribe/index.ts` - Edge Function: audio base64 → Gemini transcription (`GEMINI_API_KEY` secret). `supabase/config.toml` sets `verify_jwt = false` for MVP.
+- `docs/PRIVACY_POLICY.md`, `docs/TERMS_OF_USE.md` - legal drafts (fill placeholders before publish).
 - `app/(tabs)/inbox.tsx` - guided capture, trigger list, sorting entry.
 - `app/(tabs)/settings.tsx` - language override UI.
 - `src/i18n/index.ts` - i18n bootstrap and language handling.
@@ -41,3 +44,9 @@ Organizators is a GTD productivity app built with Expo React Native and Supabase
 ## Validation Before Commit
 - `npx tsc --noEmit`
 - Check changed files for leftover hardcoded strings in UI.
+
+## Git
+- After a coherent change set, agents may `git commit` with a clear message without waiting for an explicit user reminder (see `AGENTS.md`). Never commit secrets (`.env`, `.env.supabase.secrets`).
+
+## Secrets hygiene
+- Never paste API keys into chat or commit logs. If a key appears in a terminal transcript, **rotate/revoke** it and create a new one.

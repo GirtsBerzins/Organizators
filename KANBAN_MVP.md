@@ -9,7 +9,33 @@
 - [ ] F6: Add swipe gestures for Sorting Wizard fast actions
 - [ ] F7: Add pulsing animation for stalled project indicator
 
+### Paralēls: juridiskā / privātums
+- [ ] J1: Aizpildīt `docs/PRIVACY_POLICY.md` vietturus (pārzinis, kontakti, reģions, trešo pušu saraksts)
+- [ ] J2: Aizpildīt `docs/TERMS_OF_USE.md` vietturus (tiesības, strīdi, atbildība)
+- [ ] J3: Jurista / konsultanta pārskats (īpaši ES/EEZ un balss apstrāde)
+- [ ] J4: Publicēt politikas uz pastāvīgu URL (Store / vietne)
+- [ ] J5: Settings: saites uz Privātuma politiku + Lietošanas noteikumiem (ne uz Inbox ievades ekrāna)
+- [ ] J6: App Store / Play konsole: privātuma URL, datu deklarācija (ieskaitot audio/balss, ja funkcija ir)
+- [ ] J7: Politiku versijas + īss “kas mainījies” pēc jurista ieteikuma
+
+### Paralēls: balss ievade — fāze 1 (MVP)
+- [x] V1: Mikrofona atļauja + skaidrs pirmais dialogs (teksti caur i18n)
+- [x] V2: Ieraksts, **Expo-saderīgs** (`expo-av` vai apstiprināta alternatīva)
+- [x] V3: API atslēgas tikai serverī (piem., Supabase Edge Function)
+- [x] V4: Augšupielāde → STT → **viena** teksta virkne Inbox laukā
+- [x] V5: Kļūdas: tīkls, timeout, lietotājam saprotams paziņojums
+- [x] V6: Atbilstība `AGENTS.md` (`do_now`, `energy_level`, sorting; atjaunināt ekrānus, ja mainās loģika) — balss tikai papildina tekstu; šķirošana paliek vednim
+- [x] V7: Pirms merge: `npx tsc --noEmit`; bez jaunām cietām UI virknēm (`en` / `lv` / `ru`)
+
+### Paralēls: balss + Gemini (fāze 2)
+- [x] G1: Apstiprināt Gemini Flash audio API (formāts, max garums, reģions) — implementēts Edge: `gemini-2.0-flash` → fallback `gemini-1.5-flash`
+- [ ] G2: Servera prompts + JSON shēma (`title`, `energy_level`, `type`) + validācija + fallback
+- [ ] G3: Izmaksas / kvotas: logging, limits
+- [ ] G4: Inbox UI: “Voice Pulse” poga (saskaņā ar tumšo UI)
+- [ ] G5: Pēc izvēles: `PRIVACY_POLICY.md` konkrēts punkts par Gemini
+
 ## In Progress
+- [ ] P4: Balss + Gemini fāze 2 (G2–G5: JSON struktūra, kvotas, Voice Pulse UI, privātuma precizējums)
 - [ ] P1: Validate Sorting Wizard edge cases (all branch combinations)
 - [ ] P2: Improve Do Now timer UX (auto-countdown + completion sound)
 - [ ] P3: Full hardcoded-text audit across all remaining UI files
@@ -36,3 +62,5 @@
 - [x] D12: Sorting Wizard project guard added (requires `outcome` + `first action`)
 - [x] D13: Review engine UI actions added (move incomplete tasks, weekly completion stats)
 - [x] D14: README progress table added and aligned with current state
+- [x] D15: Juridiskie melnraksti `docs/PRIVACY_POLICY.md` + `docs/TERMS_OF_USE.md` (pirms publicēšanas — jurists)
+- [x] D16: Inbox balss ievade (`expo-av` + `expo-file-system/legacy`) → `supabase/functions/transcribe` (Gemini), transkripts Inbox laukā

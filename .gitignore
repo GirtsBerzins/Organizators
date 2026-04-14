@@ -3,6 +3,10 @@
 # dependencies
 node_modules/
 
+# Cursor / CLI temp
+.claude/
+supabase/.temp/
+
 # Expo
 .expo/
 dist/
@@ -30,8 +34,11 @@ yarn-error.*
 .DS_Store
 *.pem
 
-# local env files
+# local env files (īstās atslēgas tikai šeit — nekad necommitē)
+.env
+.env.supabase.secrets
 .env*.local
+!.env.example
 
 # typescript
 *.tsbuildinfo

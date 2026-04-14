@@ -1,0 +1,5 @@
+# Supabase CLI config. See https://supabase.com/docs/guides/cli/config
+
+[functions.transcribe]
+# MVP: app has no Auth yet; lock down later with JWT + per-user quotas.
+verify_jwt = false

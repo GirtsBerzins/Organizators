@@ -1,9 +1,10 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Alert, Button, ScrollView, Text, TextInput, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { Screen } from '../../src/components/Screen';
 import { TaskCard } from '../../src/components/TaskCard';
 import { SortingAnswers } from '../../src/features/sorting/sortingWizard';
+import { useInboxVoiceCapture } from '../../src/features/voice/useInboxVoiceCapture';
 import { useAppStore } from '../../src/store/useAppStore';
 
 const triggerCategoryKeys = [
@@ -38,11 +39,17 @@ export default function InboxScreen() {
   const removeItem = useAppStore((s) => s.removeItem);
   const inboxInput = useAppStore((s) => s.inboxInput);
   const setInboxInput = useAppStore((s) => s.setInboxInput);
+  const mergeVoiceTranscript = useCallback((text: string) => {
+    const prev = useAppStore.getState().inboxInput;
+    setInboxInput(prev.trim() ? `${prev.trim()}\n${text}` : text);
+  }, [setInboxInput]);
+  const voice = useInboxVoiceCapture(mergeVoiceTranscript, t);
   const routeInboxItem = useAppStore((s) => s.routeInboxItem);
-  const inboxItems = useAppStore((s) => s.items.filter((item) => item.bucket === 'inbox'));
+  const items = useAppStore((s) => s.items);
   const quickDoneCount = useAppStore((s) => s.quickDoneCount);
   const [activeTriggerIndex, setActiveTriggerIndex] = useState(0);
 
+  const inboxItems = useMemo(() => items.filter((item) => item.bucket === 'inbox'), [items]);
   const firstInboxItem = useMemo(() => inboxItems[0], [inboxItems]);
   const capturedCount = inboxItems.length + quickDoneCount;
   const firstSessionProgress = Math.min(capturedCount / 100, 1);
@@ -103,6 +110,17 @@ export default function InboxScreen() {
         value={inboxInput}
         onChangeText={setInboxInput}
       />
+      {voice.supported ? (
+        <View style={{ gap: 6 }}>
+          {voice.phase === 'recording' ? (
+            <Button title={t('inbox.voiceStop')} onPress={voice.stopAndTranscribe} color="#b91c1c" />
+          ) : voice.phase === 'transcribing' ? (
+            <Text style={{ color: '#9fa0a6' }}>{t('inbox.voiceTranscribing')}</Text>
+          ) : (
+            <Button title={t('inbox.voiceStart')} onPress={voice.startRecording} />
+          )}
+        </View>
+      ) : null}
       <Button title={t('inbox.capture')} onPress={captureInboxLines} />
       <Text style={{ color: '#d1d5db', fontWeight: '600' }}>{t('inbox.guidedMode')}</Text>
       <Text style={{ color: '#9fa0a6' }}>{t('inbox.progressTitle')}</Text>
