@@ -10,7 +10,11 @@ type Body = {
   mimeType?: string;
 };
 
-const MODELS = ["gemini-2.0-flash", "gemini-1.5-flash"] as const;
+const MODELS = [
+  "gemini-2.0-flash-001",
+  "gemini-2.0-flash",
+  "gemini-2.0-flash-lite",
+] as const;
 
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") {
@@ -54,7 +58,7 @@ Deno.serve(async (req) => {
   const instruction =
     "Transcribe the speech accurately into Latvian. Preserve punctuation and Latvian diacritics (ā č ē ģ ī ķ ļ ņ š ū ž). Output only the spoken words. If there are multiple thoughts, separate them with newlines. No preamble or commentary.";
 
-  let lastError = "";
+  const errors: string[] = [];
   for (const model of MODELS) {
     const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`;
     const payload = {
@@ -79,7 +83,7 @@ Deno.serve(async (req) => {
 
     const raw = await res.text();
     if (!res.ok) {
-      lastError = raw.slice(0, 500);
+      errors.push(`${model} (${res.status}): ${raw.slice(0, 300)}`);
       continue;
     }
 
@@ -90,12 +94,12 @@ Deno.serve(async (req) => {
     try {
       json = JSON.parse(raw) as typeof json;
     } catch {
-      lastError = "invalid_gemini_response";
+      errors.push(`${model}: invalid_gemini_response`);
       continue;
     }
 
     if (json.error?.message) {
-      lastError = json.error.message;
+      errors.push(`${model}: ${json.error.message}`);
       continue;
     }
 
@@ -106,7 +110,7 @@ Deno.serve(async (req) => {
         .trim() ?? "";
 
     if (!text) {
-      lastError = "empty_transcript";
+      errors.push(`${model}: empty_transcript`);
       continue;
     }
 
@@ -116,7 +120,7 @@ Deno.serve(async (req) => {
   }
 
   return new Response(
-    JSON.stringify({ error: "transcribe_failed", detail: lastError }),
+    JSON.stringify({ error: "transcribe_failed", detail: errors.join(" | ") }),
     { status: 502, headers: { ...corsHeaders, "Content-Type": "application/json" } },
   );
 });

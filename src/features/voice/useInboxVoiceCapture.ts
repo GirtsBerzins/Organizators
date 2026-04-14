@@ -83,13 +83,22 @@ export function useInboxVoiceCapture(
 
       const result = await transcribeAudioBase64(base64, mimeType);
       if ('error' in result) {
+        const combined = `${result.error}${result.detail ?? ''}`;
+        if (/429|"code"\s*:\s*429|quota|rate limit|rate-limit/i.test(combined)) {
+          throw new Error(t('inbox.voiceQuotaBody'));
+        }
         const detail = result.detail ? `\n${result.detail}` : '';
         throw new Error(`${result.error}${detail}`);
       }
 
       mergeTranscript(result.text.trim());
     } catch (e) {
-      Alert.alert(t('inbox.voiceErrorTitle'), e instanceof Error ? e.message : String(e));
+      const msg = e instanceof Error ? e.message : String(e);
+      if (/429|"code"\s*:\s*429|quota|rate limit|rate-limit/i.test(msg)) {
+        Alert.alert(t('inbox.voiceErrorTitle'), t('inbox.voiceQuotaBody'));
+      } else {
+        Alert.alert(t('inbox.voiceErrorTitle'), msg);
+      }
     } finally {
       setPhase('idle');
     }

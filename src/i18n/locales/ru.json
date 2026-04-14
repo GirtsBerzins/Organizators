@@ -59,6 +59,7 @@
     "voiceNeedsSupabase": "Укажите EXPO_PUBLIC_SUPABASE_URL и разверните Edge Function transcribe с GEMINI_API_KEY (см. README).",
     "voiceUnsupportedTitle": "Недоступно",
     "voiceUnsupportedBody": "Голос доступен только на iOS и Android.",
+    "voiceQuotaBody": "Достигнут лимит квоты или частоты Google Gemini. Проверьте план и оплату в Google AI Studio или подождите и повторите. См.: https://ai.google.dev/gemini-api/docs/rate-limits",
     "triggers": {
       "work": "Работа",
       "home": "Дом",

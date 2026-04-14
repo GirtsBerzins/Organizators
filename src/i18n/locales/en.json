@@ -59,6 +59,7 @@
     "voiceNeedsSupabase": "Set EXPO_PUBLIC_SUPABASE_URL and deploy the transcribe Edge Function with GEMINI_API_KEY (see README).",
     "voiceUnsupportedTitle": "Not available",
     "voiceUnsupportedBody": "Voice capture is supported on iOS and Android only.",
+    "voiceQuotaBody": "Google Gemini quota or rate limit was reached. Check your plan and billing in Google AI Studio, or wait and try again. See: https://ai.google.dev/gemini-api/docs/rate-limits",
     "triggers": {
       "work": "Work",
       "home": "Home",
