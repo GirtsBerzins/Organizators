@@ -2,9 +2,15 @@
 
 Šis dokuments apkopo **mērķa arhitektūru** un **soļus**, lai jaunā čatā / sesijā būtu skaidrs konteksts. Pašreizējais MVP: `docs` → skatīt arī `KANBAN_MVP.md` (P4, G2–G5) un `supabase/functions/transcribe/index.ts`.
 
+## Izdarīts (SV0)
+
+- **`supabase/schema.sql`:** tabula `pending_voice_jobs` (statusi `queued` … `failed_retry`, `structured_tasks`, `next_retry_at`); bucket `voice-dumps` + RLS uz `storage.objects` (tikai savs `{user_id}/…` ceļš).
+- **Edge:** `supabase/functions/process-voice` — lejupielādē audio no Storage, Gemini ar JSON shēmu (`title`, `energy_level`, `type`), 429 backoff 5s / 15s / 45s ar ±2s jitter (līdz 3 mēģinājumiem), tad `failed_retry` + `next_retry_at` (+5 min). Klients nedabū `429` tekstu — tikai `ok` / `processing_failed` u.c.
+- **Privātums:** `docs/PRIVACY_POLICY.md` — punkts par īslaicīgu audio Storage.
+
 ## Pašreizējais stāvoklis (īss)
 
-- **Klients:** `expo-av` — viens ieraksts (arī segmentēšanas variants), pēc **Stop** audio base64 tieši uz Edge Function `transcribe` (bez Storage).
+- **Klients:** `expo-av` — viens ieraksts (arī segmentēšanas variants), pēc **Stop** audio base64 tieši uz Edge Function `transcribe` (bez Storage). **SV1+:** plānots Storage augšupielāde + job rinda + izsaukums uz `process-voice`.
 - **Serveris:** viena funkcija, sinhrona Gemini `generateContent`, `GEMINI_API_KEY` no Supabase secrets.
 - **Ierobežojumi:** 429 / kvotas; liels fails vienā pieprasījumā; lietotājs redz kļūdas, ja API atsaka.
 

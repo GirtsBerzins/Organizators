@@ -21,6 +21,7 @@ Saziņai par datu aizsardzību: **[E-PASTS]**.
 Ja lietotnē ir **balss ievade** (piemēram, poga “Ierunāt” / “Voice Pulse”):
 
 - **Audio ieraksts** var tikt nosūtīts uz **ārēju pakalpojumu sniedzēju** runas–teksta vai saprašanas nolūkos (piemēram, **Google Gemini API**, **OpenAI Whisper** vai līdzīgs pakalpojums — precizēt pēc izvēles).
+- **Īslaicīga glabāšana (servera pipeline):** balss fails var tikt augšupielādēts **Supabase Storage** privātā bucketā (`voice-dumps`, ceļš saistīts ar lietotāja kontu), līdz transkripcijas/apstrādes solis to apstrādā vai dzēš; apstrādes statuss var tikt glabāts datubāzes rindā (piem., `pending_voice_jobs`). Glabāšanas termiņš un dzēšanas kārtība pēc veiksmīgas apstrādes — **[PRECIZĒT]**.
 - Šie pakalpojumi apstrādā saturu saskaņā ar **attiecīgā sniedzēja** privātuma politiku un noteikumiem.
 - Mēs neizmantojam balss ierakstu **reklāmas profilēšanai**, ja vien nav atsevišķi paskaidrots citādi un piekrišana nav pieprasīta atbilstoši normām.
 

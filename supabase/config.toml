@@ -3,3 +3,7 @@
 [functions.transcribe]
 # MVP: app has no Auth yet; lock down later with JWT + per-user quotas.
 verify_jwt = false
+
+[functions.process-voice]
+# Uses SUPABASE_SERVICE_ROLE_KEY + job_id; lock down with signed webhook / cron secret when exposed.
+verify_jwt = false

@@ -29,7 +29,7 @@
 
 ### Paralēls: balss — servera pipeline (nākamais, ceļa karte)
 - Detalizēti: **`docs/VOICE_SERVER_PIPELINE.md`** (Storage → queue → Edge → backoff/cron → Realtime → items).
-- [ ] SV0: Shēma — `voice-dumps` bucket + RLS; `pending_voice_jobs`; atjaunināt `PRIVACY_POLICY` (balss faili Storage)
+- [x] SV0: Shēma — `voice-dumps` bucket + RLS; `pending_voice_jobs`; atjaunināt `PRIVACY_POLICY` (balss faili Storage)
 - [ ] SV1: Klients — nepārtraukts ieraksts, augšupielāde Storage, job ieraksts (pēc Auth / anon stratēģijas)
 - [ ] SV2: Edge — apstrāde no Storage, Gemini + JSON shēma (G2), servera backoff + jitter
 - [ ] SV3: Scheduled retry `failed_retry`; žurnāli
