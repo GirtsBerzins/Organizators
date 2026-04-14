@@ -1,9 +1,11 @@
 import { useState } from 'react';
 import { Button, Text, TextInput, View } from 'react-native';
+import { useTranslation } from 'react-i18next';
 import { Screen } from '../../src/components/Screen';
 import { useAppStore } from '../../src/store/useAppStore';
 
 export default function ProjectsScreen() {
+  const { t } = useTranslation();
   const [title, setTitle] = useState('');
   const [outcome, setOutcome] = useState('');
   const [firstAction, setFirstAction] = useState('');
@@ -12,30 +14,30 @@ export default function ProjectsScreen() {
   const runWeeklyStagnationReview = useAppStore((s) => s.runWeeklyStagnationReview);
 
   return (
-    <Screen title="Projects" subtitle="Katram projektam vajag gala rezultātu un pirmo fizisko soli.">
+    <Screen title={t('projects.title')} subtitle={t('projects.subtitle')}>
       <TextInput
-        placeholder="Project title"
+        placeholder={t('projects.projectTitle')}
         placeholderTextColor="#777"
         value={title}
         onChangeText={setTitle}
         style={{ borderRadius: 10, backgroundColor: '#17181c', color: '#fff', padding: 10 }}
       />
       <TextInput
-        placeholder="Outcome"
+        placeholder={t('projects.outcome')}
         placeholderTextColor="#777"
         value={outcome}
         onChangeText={setOutcome}
         style={{ borderRadius: 10, backgroundColor: '#17181c', color: '#fff', padding: 10 }}
       />
       <TextInput
-        placeholder="First physical action"
+        placeholder={t('projects.firstAction')}
         placeholderTextColor="#777"
         value={firstAction}
         onChangeText={setFirstAction}
         style={{ borderRadius: 10, backgroundColor: '#17181c', color: '#fff', padding: 10 }}
       />
       <Button
-        title="Create project + push first action to Today"
+        title={t('projects.create')}
         onPress={() => {
           if (!title.trim() || !outcome.trim() || !firstAction.trim()) {
             return;
@@ -46,7 +48,7 @@ export default function ProjectsScreen() {
           setFirstAction('');
         }}
       />
-      <Button title="Run weekly stagnation review" onPress={runWeeklyStagnationReview} />
+      <Button title={t('projects.runReview')} onPress={runWeeklyStagnationReview} />
       {projects.map((project) => (
         <View
           key={project.id}
@@ -58,9 +60,9 @@ export default function ProjectsScreen() {
           }}
         >
           <Text style={{ color: '#fff', fontSize: 16, fontWeight: '600' }}>{project.title}</Text>
-          <Text style={{ color: '#d1d5db' }}>Outcome: {project.outcome}</Text>
-          <Text style={{ color: '#9fa0a6' }}>First action: {project.firstAction}</Text>
-          {project.isStalled ? <Text style={{ color: '#fca5a5' }}>Stalled: no active step.</Text> : null}
+          <Text style={{ color: '#d1d5db' }}>{t('projects.outcomeLabel', { value: project.outcome })}</Text>
+          <Text style={{ color: '#9fa0a6' }}>{t('projects.firstActionLabel', { value: project.firstAction })}</Text>
+          {project.isStalled ? <Text style={{ color: '#fca5a5' }}>{t('projects.stalled')}</Text> : null}
         </View>
       ))}
     </Screen>

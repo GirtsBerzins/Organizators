@@ -1,4 +1,5 @@
 import { StyleSheet, Text, View } from 'react-native';
+import { useTranslation } from 'react-i18next';
 import { Item } from '../types';
 
 interface TaskCardProps {
@@ -6,11 +7,14 @@ interface TaskCardProps {
 }
 
 export function TaskCard({ item }: TaskCardProps) {
+  const { t } = useTranslation();
+  const energyKey = item.energyLevel === 'High Brain Power' ? 'taskMeta.energy.high' : 'taskMeta.energy.low';
+
   return (
     <View style={styles.card}>
       <Text style={styles.title}>{item.title}</Text>
       <Text style={styles.meta}>
-        {item.bucket} | {item.status} | {item.energyLevel ?? 'Low Brain Power'}
+        {t(`taskMeta.bucket.${item.bucket}`)} | {t(`taskMeta.status.${item.status}`)} | {t(energyKey)}
       </Text>
     </View>
   );

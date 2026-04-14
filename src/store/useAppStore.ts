@@ -13,9 +13,11 @@ interface AppState {
   setInboxInput: (value: string) => void;
   captureInboxLines: () => void;
   routeInboxItem: (itemId: string, answers: SortingAnswers) => SortingResolution;
+  removeItem: (itemId: string) => void;
   setItemEnergyLevel: (itemId: string, energyLevel: EnergyLevel) => void;
   addProject: (title: string, outcome: string, firstAction: string) => void;
   completeTodayTask: (itemId: string, nextActionTitle?: string) => void;
+  moveIncompleteByDays: (days: number) => void;
   startFocusSession: (hours?: number) => void;
   endFocusSession: () => void;
   runWeeklyStagnationReview: () => void;
@@ -69,6 +71,10 @@ export const useAppStore = create<AppState>((set, get) => ({
     }));
     return resolution;
   },
+  removeItem: (itemId) =>
+    set((state) => ({
+      items: state.items.filter((item) => item.id !== itemId),
+    })),
   setItemEnergyLevel: (itemId, energyLevel) =>
     set((state) => ({
       items: state.items.map((item) => (item.id === itemId ? { ...item, energyLevel } : item)),
@@ -103,6 +109,16 @@ export const useAppStore = create<AppState>((set, get) => ({
         ),
       }));
     }
+  },
+  moveIncompleteByDays: (days) => {
+    const target = new Date();
+    target.setDate(target.getDate() + days);
+    const dueAt = target.toISOString();
+    set((state) => ({
+      items: state.items.map((item) =>
+        item.status === 'active' ? { ...item, dueAt, bucket: item.bucket === 'inbox' ? 'today' : item.bucket } : item,
+      ),
+    }));
   },
   startFocusSession: (hours = 3) => set({ focusSession: createFocusWindow(hours) }),
   endFocusSession: () =>

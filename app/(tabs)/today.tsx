@@ -1,10 +1,12 @@
 import { useState } from 'react';
 import { Alert, Button, TextInput, View } from 'react-native';
+import { useTranslation } from 'react-i18next';
 import { Screen } from '../../src/components/Screen';
 import { TaskCard } from '../../src/components/TaskCard';
 import { useAppStore } from '../../src/store/useAppStore';
 
 export default function TodayScreen() {
+  const { t } = useTranslation();
   const [nextAction, setNextAction] = useState('');
   const items = useAppStore((s) =>
     s.items.filter((item) => item.bucket === 'today' && item.status === 'active'),
@@ -13,12 +15,9 @@ export default function TodayScreen() {
   const setItemEnergyLevel = useAppStore((s) => s.setItemEnergyLevel);
 
   return (
-    <Screen
-      title="Today"
-      subtitle="Operatīvie uzdevumi. Pabeidzot projekta soli, ievadi nākamo konkrēto darbību."
-    >
+    <Screen title={t('today.title')} subtitle={t('today.subtitle')}>
       <TextInput
-        placeholder="Next action for selected project task..."
+        placeholder={t('today.nextActionPlaceholder')}
         placeholderTextColor="#777"
         value={nextAction}
         onChangeText={setNextAction}
@@ -28,18 +27,18 @@ export default function TodayScreen() {
         <View key={item.id} style={{ gap: 8 }}>
           <TaskCard item={item} />
           <Button
-            title="Set High Brain Power"
+            title={t('today.setHigh')}
             onPress={() => setItemEnergyLevel(item.id, 'High Brain Power')}
           />
           <Button
-            title="Set Low Brain Power"
+            title={t('today.setLow')}
             onPress={() => setItemEnergyLevel(item.id, 'Low Brain Power')}
           />
           <Button
-            title="Complete task"
+            title={t('today.complete')}
             onPress={() => {
               completeTodayTask(item.id, nextAction);
-              Alert.alert('Done', 'Task completed. Next action was added when provided.');
+              Alert.alert(t('today.doneTitle'), t('today.doneBody'));
               setNextAction('');
             }}
           />

@@ -1,10 +1,12 @@
-import { Button, Text } from 'react-native';
+import { Button, Text, View } from 'react-native';
+import { useTranslation } from 'react-i18next';
 import { Screen } from '../../src/components/Screen';
 import { TaskCard } from '../../src/components/TaskCard';
 import { getDeepWorkItems } from '../../src/features/focus/focusMode';
 import { useAppStore } from '../../src/store/useAppStore';
 
 export default function FocusScreen() {
+  const { t } = useTranslation();
   const items = useAppStore((s) => s.items);
   const focusSession = useAppStore((s) => s.focusSession);
   const startFocusSession = useAppStore((s) => s.startFocusSession);
@@ -12,15 +14,24 @@ export default function FocusScreen() {
   const deepItems = getDeepWorkItems(items);
 
   return (
-    <Screen title="Peak Productivity Protection" subtitle="3-4h logs ar tikai deep-work uzdevumiem.">
-      <Button title="Start 3h focus session" onPress={() => startFocusSession(3)} />
-      <Button title="End focus session" onPress={endFocusSession} />
-      <Text style={{ color: '#d1d5db' }}>
-        {focusSession?.active ? `Active until ${focusSession.endsAt}` : 'No active session'}
-      </Text>
-      {deepItems.map((item) => (
-        <TaskCard key={item.id} item={item} />
-      ))}
+    <Screen title={t('focus.title')} subtitle={t('focus.subtitle')}>
+      <View
+        style={{
+          backgroundColor: focusSession?.active ? '#06070a' : 'transparent',
+          borderRadius: 12,
+          padding: 10,
+          gap: 8,
+        }}
+      >
+        <Button title={t('focus.start')} onPress={() => startFocusSession(3)} />
+        <Button title={t('focus.end')} onPress={endFocusSession} />
+        <Text style={{ color: '#d1d5db' }}>
+          {focusSession?.active ? t('focus.activeUntil', { value: focusSession.endsAt }) : t('focus.inactive')}
+        </Text>
+        {deepItems.map((item) => (
+          <TaskCard key={item.id} item={item} />
+        ))}
+      </View>
     </Screen>
   );
 }

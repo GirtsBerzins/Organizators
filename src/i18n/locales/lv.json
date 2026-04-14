@@ -1,0 +1,153 @@
+{
+  "tabs": {
+    "inbox": "Iesūtne",
+    "today": "Šodien",
+    "projects": "Projekti",
+    "calendar": "Kalendārs",
+    "someday": "Kaut kad",
+    "reference": "Krātuve",
+    "waiting": "Gaida",
+    "focus": "Fokuss",
+    "review": "Revīzija",
+    "settings": "Iestatījumi"
+  },
+  "common": {
+    "yes": "Jā",
+    "no": "Nē"
+  },
+  "inbox": {
+    "title": "Galvas iztukšošanas režīms",
+    "subtitle": "Ievadi daudz domas ātri (katru jaunā rindā), šķiro pēc tam.",
+    "placeholder": "Viena doma katrā rindā...",
+    "capture": "Saglabāt iesūtnē",
+    "guidedMode": "Vadītais režīms",
+    "progressTitle": "Pirmās sesijas progress",
+    "progressHint": "{{count}} / 100 ievadīti",
+    "triggerListTitle": "Pavedienu saraksts",
+    "sortingTitle": "Šķirošanas vednis (pirmais iesūtnes ieraksts)",
+    "actionable": "Vai jāveic darbība",
+    "thisWeek": "Šajā nedēļā",
+    "delegated": "Deleģēts",
+    "multiStep": "Vairāki soļi",
+    "doNow": "Izdarāms 2-5 minūtēs",
+    "hasTime": "Ir precīzs laiks",
+    "outcome": "Projekta gala rezultāts",
+    "firstAction": "Projekta pirmais solis",
+    "sortFirst": "Sašķirot pirmo iesūtnes ierakstu",
+    "doNowModeTitle": "Dari tagad režīms",
+    "doNowModeBody": "Šis uzdevums tiek izdarīts uzreiz un netiek glabāts aktīvajās mapēs.",
+    "sortedTitle": "Sašķirots",
+    "sortedBody": "Ieraksts pārvietots uz {{bucket}}",
+    "doneTitle": "Pabeigts",
+    "doneBody": "2 minūšu uzdevums pabeigts (Iesūtne -> Gatavs, bez aktīvās glabāšanas).",
+    "projectMissingTitle": "Trūkst projekta datu",
+    "projectMissingBody": "Projektam jāaizpilda gan gala rezultāts, gan pirmais solis.",
+    "doNowTimer": "Dari tagad taimeris",
+    "minus30": "-30s",
+    "plus30": "+30s",
+    "markDone": "Atzīmēt kā pabeigtu",
+    "quickDoneCount": "Ātri pabeigti: {{count}}",
+    "triggers": {
+      "health": "Veselība",
+      "work": "Darbs",
+      "finances": "Finanses",
+      "promises": "Solījumi citiem",
+      "home": "Mājas uzturēšana",
+      "unanswered": "Neatbildētas ziņas"
+    }
+  },
+  "today": {
+    "title": "Šodien",
+    "subtitle": "Operatīvie uzdevumi. Pabeidzot projekta soli, definē nākamo konkrēto darbību.",
+    "nextActionPlaceholder": "Nākamā darbība izvēlētam projekta uzdevumam...",
+    "setHigh": "Iestatīt High Brain Power",
+    "setLow": "Iestatīt Low Brain Power",
+    "complete": "Pabeigt uzdevumu",
+    "doneTitle": "Pabeigts",
+    "doneBody": "Uzdevums pabeigts. Nākamā darbība pievienota, ja ievadīta."
+  },
+  "projects": {
+    "title": "Projekti",
+    "subtitle": "Katram projektam vajag gala rezultātu un pirmo fizisko soli.",
+    "projectTitle": "Projekta nosaukums",
+    "outcome": "Gala rezultāts",
+    "firstAction": "Pirmais fiziskais solis",
+    "create": "Izveidot projektu + nosūtīt pirmo soli uz Šodien",
+    "runReview": "Palaist iknedēļas stagnācijas pārbaudi",
+    "outcomeLabel": "Rezultāts: {{value}}",
+    "firstActionLabel": "Pirmais solis: {{value}}",
+    "stalled": "Stagnē: nav aktīva soļa."
+  },
+  "calendar": {
+    "title": "Kalendārs",
+    "subtitle": "Tikai uzdevumi ar konkrētu datumu/laiku."
+  },
+  "someday": {
+    "title": "Kaut kad / Varbūt",
+    "subtitle": "Uzdevumi, kas nav šīs nedēļas prioritāte."
+  },
+  "reference": {
+    "title": "Krātuve",
+    "subtitle": "Noderīga informācija, ar ko šobrīd nav jārīkojas."
+  },
+  "waiting": {
+    "title": "Gaida",
+    "subtitle": "Deleģētie uzdevumi, kuriem jāseko līdzi."
+  },
+  "focus": {
+    "title": "Maksimālās produktivitātes aizsardzība",
+    "subtitle": "3-4h logs tikai deep un augstas enerģijas uzdevumiem.",
+    "start": "Sākt 3h fokusa sesiju",
+    "end": "Beigt fokusa sesiju",
+    "activeUntil": "Aktīvs līdz {{value}}",
+    "inactive": "Nav aktīvas sesijas"
+  },
+  "review": {
+    "title": "Revīziju dzinējs",
+    "subtitle": "Ikdienas un iknedēļas revīziju plūsmas.",
+    "dailyLabel": "Ikdienas revīzija ({{minutes}} min)",
+    "weeklyLabel": "Iknedēļas revīzija ({{minutes}} min)",
+    "dailyNotificationTitle": "Ikdienas GTD pārskats",
+    "dailyNotificationBody": "10 minūtes: iztīri Iesūtni un izvēlies 1-2 galvenos uzdevumus.",
+    "weeklyNotificationTitle": "Iknedēļas GTD pārskats",
+    "weeklyNotificationBody": "40 minūtes: projektu veselības pārbaude un stagnējošie projekti.",
+    "schedule": "Ieplānot atgādinājumu paziņojumus",
+    "scheduledTitle": "Ieplānots",
+    "scheduledBody": "Ikdienas un iknedēļas atgādinājumi ir ieslēgti.",
+    "errorTitle": "Paziņojumu kļūda",
+    "errorBody": "Ierīcē jāatļauj paziņojumu piekļuve.",
+    "dailyActions": "Ikdienas revīzijas darbības",
+    "stalledProjects": "Stagnējošie projekti: {{count}}",
+    "moveTomorrow": "Pārcelt nepabeigtos uz rītdienu",
+    "moveNextWeek": "Pārcelt nepabeigtos +7 dienas",
+    "weeklyStats": "Nedēļā pabeigti uzdevumi: {{count}}"
+  },
+  "settings": {
+    "title": "Iestatījumi",
+    "subtitle": "Valoda var sekot sistēmai vai tikt izvēlēta manuāli.",
+    "current": "Aktīvā lietotnes valoda: {{value}}",
+    "system": "Lietot sistēmas valodu",
+    "en": "Angļu",
+    "lv": "Latviešu",
+    "ru": "Krievu"
+  },
+  "taskMeta": {
+    "status": {
+      "active": "aktīvs",
+      "completed": "pabeigts"
+    },
+    "bucket": {
+      "inbox": "iesūtne",
+      "someday": "kaut_kad",
+      "calendar": "kalendārs",
+      "reference": "krātuve",
+      "waiting_for": "gaida",
+      "projects": "projekti",
+      "today": "šodien"
+    },
+    "energy": {
+      "high": "🧠 High Brain Power",
+      "low": "⚡ Low Brain Power"
+    }
+  }
+}

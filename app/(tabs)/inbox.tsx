@@ -1,17 +1,18 @@
 import { useMemo, useState } from 'react';
-import { Alert, Button, Text, TextInput, View } from 'react-native';
+import { Alert, Button, ScrollView, Text, TextInput, View } from 'react-native';
+import { useTranslation } from 'react-i18next';
 import { Screen } from '../../src/components/Screen';
 import { TaskCard } from '../../src/components/TaskCard';
 import { SortingAnswers } from '../../src/features/sorting/sortingWizard';
 import { useAppStore } from '../../src/store/useAppStore';
 
-const triggerCategories = [
-  'Veselība',
-  'Darbs',
-  'Finanses',
-  'Solījumi citiem',
-  'Mājas uzturēšana',
-  'Neatbildētas ziņas',
+const triggerCategoryKeys = [
+  'inbox.triggers.health',
+  'inbox.triggers.work',
+  'inbox.triggers.finances',
+  'inbox.triggers.promises',
+  'inbox.triggers.home',
+  'inbox.triggers.unanswered',
 ];
 
 const defaultAnswers: SortingAnswers = {
@@ -24,10 +25,15 @@ const defaultAnswers: SortingAnswers = {
 };
 
 export default function InboxScreen() {
+  const { t } = useTranslation();
   const [answers, setAnswers] = useState<SortingAnswers>(defaultAnswers);
   const [isDoNowMode, setIsDoNowMode] = useState(false);
   const [doNowSeconds, setDoNowSeconds] = useState(120);
+  const [projectOutcome, setProjectOutcome] = useState('');
+  const [projectFirstAction, setProjectFirstAction] = useState('');
   const captureInboxLines = useAppStore((s) => s.captureInboxLines);
+  const addProject = useAppStore((s) => s.addProject);
+  const removeItem = useAppStore((s) => s.removeItem);
   const inboxInput = useAppStore((s) => s.inboxInput);
   const setInboxInput = useAppStore((s) => s.setInboxInput);
   const routeInboxItem = useAppStore((s) => s.routeInboxItem);
@@ -35,34 +41,44 @@ export default function InboxScreen() {
   const quickDoneCount = useAppStore((s) => s.quickDoneCount);
 
   const firstInboxItem = useMemo(() => inboxItems[0], [inboxItems]);
+  const capturedCount = inboxItems.length + quickDoneCount;
+  const firstSessionProgress = Math.min(capturedCount / 100, 1);
 
   const applyRouting = () => {
     if (!firstInboxItem) {
+      return;
+    }
+    if (answers.multiStep && (!projectOutcome.trim() || !projectFirstAction.trim())) {
+      Alert.alert(t('inbox.projectMissingTitle'), t('inbox.projectMissingBody'));
+      return;
+    }
+    if (answers.multiStep) {
+      addProject(firstInboxItem.title, projectOutcome.trim(), projectFirstAction.trim());
+      removeItem(firstInboxItem.id);
+      setProjectOutcome('');
+      setProjectFirstAction('');
       return;
     }
     const result = routeInboxItem(firstInboxItem.id, answers);
     if (result === 'do_now') {
       setIsDoNowMode(true);
       setDoNowSeconds(120);
-      Alert.alert('Do Now režīms', 'Šis uzdevums tiek veikts uzreiz un netiek glabāts mapēs.');
+      Alert.alert(t('inbox.doNowModeTitle'), t('inbox.doNowModeBody'));
       return;
     }
-    Alert.alert('Sorted', `Item moved to ${result}`);
+    Alert.alert(t('inbox.sortedTitle'), t('inbox.sortedBody', { bucket: result }));
   };
 
   const markDoNowFinished = () => {
     setIsDoNowMode(false);
     setDoNowSeconds(120);
-    Alert.alert('Pabeigts', '2-minūšu uzdevums pabeigts (Inbox -> Done, bez glabāšanas mapēs).');
+    Alert.alert(t('inbox.doneTitle'), t('inbox.doneBody'));
   };
 
   return (
-    <Screen
-      title="Head-Emptying Mode"
-      subtitle="Ievadi daudz punktu reizē (katru jaunā rindā), šķiro pēc tam."
-    >
+    <Screen title={t('inbox.title')} subtitle={t('inbox.subtitle')}>
       <TextInput
-        placeholder="One thought per line..."
+        placeholder={t('inbox.placeholder')}
         placeholderTextColor="#777"
         multiline
         style={{
@@ -75,12 +91,19 @@ export default function InboxScreen() {
         value={inboxInput}
         onChangeText={setInboxInput}
       />
-      <Button title="Capture to Inbox" onPress={captureInboxLines} />
-      <Text style={{ color: '#d1d5db', fontWeight: '600' }}>Trigger List (Inspiration)</Text>
-      <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>
-        {triggerCategories.map((category) => (
+      <Button title={t('inbox.capture')} onPress={captureInboxLines} />
+      <Text style={{ color: '#d1d5db', fontWeight: '600' }}>{t('inbox.guidedMode')}</Text>
+      <Text style={{ color: '#9fa0a6' }}>{t('inbox.progressTitle')}</Text>
+      <View style={{ height: 8, borderRadius: 999, backgroundColor: '#1f2937', overflow: 'hidden' }}>
+        <View style={{ width: `${Math.max(firstSessionProgress * 100, 3)}%`, height: '100%', backgroundColor: '#22c55e' }} />
+      </View>
+      <Text style={{ color: '#9fa0a6' }}>{t('inbox.progressHint', { count: capturedCount })}</Text>
+      <Text style={{ color: '#d1d5db', fontWeight: '600' }}>{t('inbox.triggerListTitle')}</Text>
+      <ScrollView horizontal showsHorizontalScrollIndicator={false}>
+        <View style={{ flexDirection: 'row', gap: 8 }}>
+        {triggerCategoryKeys.map((key) => (
           <Text
-            key={category}
+            key={key}
             style={{
               color: '#d1d5db',
               backgroundColor: '#17181c',
@@ -89,48 +112,67 @@ export default function InboxScreen() {
               borderRadius: 999,
             }}
           >
-            {category}
+            {t(key)}
           </Text>
         ))}
-      </View>
-      <Text style={{ color: '#d1d5db', fontWeight: '600' }}>Sorting Wizard (first inbox item)</Text>
+        </View>
+      </ScrollView>
+      <Text style={{ color: '#d1d5db', fontWeight: '600' }}>{t('inbox.sortingTitle')}</Text>
       <View style={{ gap: 6 }}>
         <Button
-          title={`Actionable: ${answers.actionable ? 'Yes' : 'No'}`}
+          title={`${t('inbox.actionable')}: ${answers.actionable ? t('common.yes') : t('common.no')}`}
           onPress={() => setAnswers((prev) => ({ ...prev, actionable: !prev.actionable }))}
         />
         <Button
-          title={`This week: ${answers.thisWeek ? 'Yes' : 'No'}`}
+          title={`${t('inbox.thisWeek')}: ${answers.thisWeek ? t('common.yes') : t('common.no')}`}
           onPress={() => setAnswers((prev) => ({ ...prev, thisWeek: !prev.thisWeek }))}
         />
         <Button
-          title={`Delegated: ${answers.delegated ? 'Yes' : 'No'}`}
+          title={`${t('inbox.delegated')}: ${answers.delegated ? t('common.yes') : t('common.no')}`}
           onPress={() => setAnswers((prev) => ({ ...prev, delegated: !prev.delegated }))}
         />
         <Button
-          title={`Multi-step: ${answers.multiStep ? 'Yes' : 'No'}`}
+          title={`${t('inbox.multiStep')}: ${answers.multiStep ? t('common.yes') : t('common.no')}`}
           onPress={() => setAnswers((prev) => ({ ...prev, multiStep: !prev.multiStep }))}
         />
         <Button
-          title={`Do now in 2-5 min: ${answers.doNow ? 'Yes' : 'No'}`}
+          title={`${t('inbox.doNow')}: ${answers.doNow ? t('common.yes') : t('common.no')}`}
           onPress={() => setAnswers((prev) => ({ ...prev, doNow: !prev.doNow }))}
         />
         <Button
-          title={`Has exact time: ${answers.hasTime ? 'Yes' : 'No'}`}
+          title={`${t('inbox.hasTime')}: ${answers.hasTime ? t('common.yes') : t('common.no')}`}
           onPress={() => setAnswers((prev) => ({ ...prev, hasTime: !prev.hasTime }))}
         />
       </View>
-      <Button title="Sort first Inbox item" onPress={applyRouting} />
-      {isDoNowMode ? (
-        <View style={{ gap: 8, backgroundColor: '#17181c', borderRadius: 12, padding: 12 }}>
-          <Text style={{ color: '#fff', fontWeight: '700' }}>Do Now Timer</Text>
-          <Text style={{ color: '#d1d5db' }}>{doNowSeconds}s</Text>
-          <Button title="-30s" onPress={() => setDoNowSeconds((s) => Math.max(0, s - 30))} />
-          <Button title="+30s" onPress={() => setDoNowSeconds((s) => s + 30)} />
-          <Button title="Mark done now" onPress={markDoNowFinished} />
+      <Button title={t('inbox.sortFirst')} onPress={applyRouting} />
+      {answers.multiStep ? (
+        <View style={{ gap: 8 }}>
+          <TextInput
+            placeholder={t('inbox.outcome')}
+            placeholderTextColor="#777"
+            value={projectOutcome}
+            onChangeText={setProjectOutcome}
+            style={{ borderRadius: 10, backgroundColor: '#17181c', color: '#fff', padding: 10 }}
+          />
+          <TextInput
+            placeholder={t('inbox.firstAction')}
+            placeholderTextColor="#777"
+            value={projectFirstAction}
+            onChangeText={setProjectFirstAction}
+            style={{ borderRadius: 10, backgroundColor: '#17181c', color: '#fff', padding: 10 }}
+          />
         </View>
       ) : null}
-      <Text style={{ color: '#9fa0a6' }}>Quick done count: {quickDoneCount}</Text>
+      {isDoNowMode ? (
+        <View style={{ gap: 8, backgroundColor: '#17181c', borderRadius: 12, padding: 12 }}>
+          <Text style={{ color: '#fff', fontWeight: '700' }}>{t('inbox.doNowTimer')}</Text>
+          <Text style={{ color: '#d1d5db' }}>{doNowSeconds}s</Text>
+          <Button title={t('inbox.minus30')} onPress={() => setDoNowSeconds((s) => Math.max(0, s - 30))} />
+          <Button title={t('inbox.plus30')} onPress={() => setDoNowSeconds((s) => s + 30)} />
+          <Button title={t('inbox.markDone')} onPress={markDoNowFinished} />
+        </View>
+      ) : null}
+      <Text style={{ color: '#9fa0a6' }}>{t('inbox.quickDoneCount', { count: quickDoneCount })}</Text>
       {inboxItems.map((item) => (
         <TaskCard key={item.id} item={item} />
       ))}

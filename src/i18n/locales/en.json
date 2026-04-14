@@ -1,0 +1,153 @@
+{
+  "tabs": {
+    "inbox": "Inbox",
+    "today": "Today",
+    "projects": "Projects",
+    "calendar": "Calendar",
+    "someday": "Someday",
+    "reference": "Reference",
+    "waiting": "Waiting",
+    "focus": "Focus",
+    "review": "Review",
+    "settings": "Settings"
+  },
+  "common": {
+    "yes": "Yes",
+    "no": "No"
+  },
+  "inbox": {
+    "title": "Head-Emptying Mode",
+    "subtitle": "Capture many thoughts quickly (one per line), sort later.",
+    "placeholder": "One thought per line...",
+    "capture": "Capture to Inbox",
+    "guidedMode": "Guided mode",
+    "progressTitle": "First session progress",
+    "progressHint": "{{count}} / 100 captured",
+    "triggerListTitle": "Trigger List",
+    "sortingTitle": "Sorting Wizard (first inbox item)",
+    "actionable": "Actionable",
+    "thisWeek": "This week",
+    "delegated": "Delegated",
+    "multiStep": "Multi-step",
+    "doNow": "Do now in 2-5 min",
+    "hasTime": "Has exact time",
+    "outcome": "Project outcome",
+    "firstAction": "Project first action",
+    "sortFirst": "Sort first Inbox item",
+    "doNowModeTitle": "Do Now mode",
+    "doNowModeBody": "This task is done immediately and not stored in active buckets.",
+    "sortedTitle": "Sorted",
+    "sortedBody": "Item moved to {{bucket}}",
+    "doneTitle": "Done",
+    "doneBody": "2-minute task completed (Inbox -> Done, no active storage).",
+    "projectMissingTitle": "Project details required",
+    "projectMissingBody": "For projects, fill both outcome and first action.",
+    "doNowTimer": "Do Now Timer",
+    "minus30": "-30s",
+    "plus30": "+30s",
+    "markDone": "Mark done now",
+    "quickDoneCount": "Quick done count: {{count}}",
+    "triggers": {
+      "health": "Health",
+      "work": "Work",
+      "finances": "Finances",
+      "promises": "Promises to others",
+      "home": "Home maintenance",
+      "unanswered": "Unanswered messages"
+    }
+  },
+  "today": {
+    "title": "Today",
+    "subtitle": "Operational tasks. When project step is done, define the next concrete action.",
+    "nextActionPlaceholder": "Next action for selected project task...",
+    "setHigh": "Set High Brain Power",
+    "setLow": "Set Low Brain Power",
+    "complete": "Complete task",
+    "doneTitle": "Done",
+    "doneBody": "Task completed. Next action was added when provided."
+  },
+  "projects": {
+    "title": "Projects",
+    "subtitle": "Each project needs an outcome and first physical action.",
+    "projectTitle": "Project title",
+    "outcome": "Outcome",
+    "firstAction": "First physical action",
+    "create": "Create project + push first action to Today",
+    "runReview": "Run weekly stagnation review",
+    "outcomeLabel": "Outcome: {{value}}",
+    "firstActionLabel": "First action: {{value}}",
+    "stalled": "Stalled: no active step."
+  },
+  "calendar": {
+    "title": "Calendar",
+    "subtitle": "Only tasks with fixed date/time."
+  },
+  "someday": {
+    "title": "Someday / Maybe",
+    "subtitle": "Tasks that are not this week priority."
+  },
+  "reference": {
+    "title": "Reference",
+    "subtitle": "Useful information with no action right now."
+  },
+  "waiting": {
+    "title": "Waiting For",
+    "subtitle": "Delegated tasks to track."
+  },
+  "focus": {
+    "title": "Peak Productivity Protection",
+    "subtitle": "3-4h window with deep high-energy tasks only.",
+    "start": "Start 3h focus session",
+    "end": "End focus session",
+    "activeUntil": "Active until {{value}}",
+    "inactive": "No active session"
+  },
+  "review": {
+    "title": "Review Engine",
+    "subtitle": "Daily and weekly review workflows.",
+    "dailyLabel": "Daily review ({{minutes}} min)",
+    "weeklyLabel": "Weekly review ({{minutes}} min)",
+    "dailyNotificationTitle": "Daily GTD Review",
+    "dailyNotificationBody": "10 minutes: clear Inbox and pick 1-2 top tasks.",
+    "weeklyNotificationTitle": "Weekly GTD Review",
+    "weeklyNotificationBody": "40 minutes: project health check and stalled projects.",
+    "schedule": "Schedule reminder notifications",
+    "scheduledTitle": "Scheduled",
+    "scheduledBody": "Daily and weekly reminders are enabled.",
+    "errorTitle": "Notification error",
+    "errorBody": "Enable notification permissions on the device.",
+    "dailyActions": "Daily Review actions",
+    "stalledProjects": "Stalled projects: {{count}}",
+    "moveTomorrow": "Move incomplete to tomorrow",
+    "moveNextWeek": "Move incomplete +7 days",
+    "weeklyStats": "Weekly completed tasks: {{count}}"
+  },
+  "settings": {
+    "title": "Settings",
+    "subtitle": "Language can follow system or be manually selected.",
+    "current": "Current app language: {{value}}",
+    "system": "Use system language",
+    "en": "English",
+    "lv": "Latvian",
+    "ru": "Russian"
+  },
+  "taskMeta": {
+    "status": {
+      "active": "active",
+      "completed": "completed"
+    },
+    "bucket": {
+      "inbox": "inbox",
+      "someday": "someday",
+      "calendar": "calendar",
+      "reference": "reference",
+      "waiting_for": "waiting_for",
+      "projects": "projects",
+      "today": "today"
+    },
+    "energy": {
+      "high": "🧠 High Brain Power",
+      "low": "⚡ Low Brain Power"
+    }
+  }
+}
