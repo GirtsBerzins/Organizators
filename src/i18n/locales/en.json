@@ -43,17 +43,29 @@
     "projectMissingTitle": "Project details required",
     "projectMissingBody": "For projects, fill both outcome and first action.",
     "doNowTimer": "Do Now Timer",
+    "seconds": "{{count}}s",
     "minus30": "-30s",
     "plus30": "+30s",
     "markDone": "Mark done now",
+    "addPromptToInbox": "Add this prompt to Inbox",
     "quickDoneCount": "Quick done count: {{count}}",
     "triggers": {
-      "health": "Health",
       "work": "Work",
-      "finances": "Finances",
-      "promises": "Promises to others",
-      "home": "Home maintenance",
-      "unanswered": "Unanswered messages"
+      "home": "Home",
+      "health": "Health",
+      "relationships": "Relationships",
+      "commitments": "Commitments",
+      "goals": "Goals",
+      "digital": "Digital"
+    },
+    "triggerPrompts": {
+      "work": "Work: projects, unread emails, reports, new ideas, clients",
+      "home": "Home: repairs, cleaning, bills, shopping, garden",
+      "health": "Health: doctor, dentist, vitamins, gym, check-ups",
+      "relationships": "Relationships: friends, gifts, promises, dates, call parents",
+      "commitments": "Commitments: debts, promises, unanswered messages",
+      "goals": "Goals: travel, courses, new skills, hobbies",
+      "digital": "Digital: Telegram/WhatsApp, saved YouTube videos"
     }
   },
   "today": {

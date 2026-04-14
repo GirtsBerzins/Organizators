@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Alert, Button, ScrollView, Text, TextInput, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { Screen } from '../../src/components/Screen';
@@ -7,12 +7,13 @@ import { SortingAnswers } from '../../src/features/sorting/sortingWizard';
 import { useAppStore } from '../../src/store/useAppStore';
 
 const triggerCategoryKeys = [
-  'inbox.triggers.health',
   'inbox.triggers.work',
-  'inbox.triggers.finances',
-  'inbox.triggers.promises',
   'inbox.triggers.home',
-  'inbox.triggers.unanswered',
+  'inbox.triggers.health',
+  'inbox.triggers.relationships',
+  'inbox.triggers.commitments',
+  'inbox.triggers.goals',
+  'inbox.triggers.digital',
 ];
 
 const defaultAnswers: SortingAnswers = {
@@ -32,6 +33,7 @@ export default function InboxScreen() {
   const [projectOutcome, setProjectOutcome] = useState('');
   const [projectFirstAction, setProjectFirstAction] = useState('');
   const captureInboxLines = useAppStore((s) => s.captureInboxLines);
+  const appendInboxLine = useAppStore((s) => s.appendInboxLine);
   const addProject = useAppStore((s) => s.addProject);
   const removeItem = useAppStore((s) => s.removeItem);
   const inboxInput = useAppStore((s) => s.inboxInput);
@@ -39,10 +41,20 @@ export default function InboxScreen() {
   const routeInboxItem = useAppStore((s) => s.routeInboxItem);
   const inboxItems = useAppStore((s) => s.items.filter((item) => item.bucket === 'inbox'));
   const quickDoneCount = useAppStore((s) => s.quickDoneCount);
+  const [activeTriggerIndex, setActiveTriggerIndex] = useState(0);
 
   const firstInboxItem = useMemo(() => inboxItems[0], [inboxItems]);
   const capturedCount = inboxItems.length + quickDoneCount;
   const firstSessionProgress = Math.min(capturedCount / 100, 1);
+  const activeTriggerKey = triggerCategoryKeys[activeTriggerIndex % triggerCategoryKeys.length];
+  const activeTriggerShortKey = activeTriggerKey.replace('inbox.triggers.', '');
+
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setActiveTriggerIndex((prev) => (prev + 1) % triggerCategoryKeys.length);
+    }, 5000);
+    return () => clearInterval(timer);
+  }, []);
 
   const applyRouting = () => {
     if (!firstInboxItem) {
@@ -106,17 +118,25 @@ export default function InboxScreen() {
             key={key}
             style={{
               color: '#d1d5db',
-              backgroundColor: '#17181c',
+              backgroundColor: key === activeTriggerKey ? '#1d4ed8' : '#17181c',
               paddingVertical: 6,
               paddingHorizontal: 10,
               borderRadius: 999,
             }}
+            onPress={() => setActiveTriggerIndex(triggerCategoryKeys.indexOf(key))}
           >
             {t(key)}
           </Text>
         ))}
         </View>
       </ScrollView>
+      <View style={{ backgroundColor: '#111827', borderRadius: 12, padding: 10, gap: 8 }}>
+        <Text style={{ color: '#d1d5db' }}>{t(`inbox.triggerPrompts.${activeTriggerShortKey}`)}</Text>
+        <Button
+          title={t('inbox.addPromptToInbox')}
+          onPress={() => appendInboxLine(t(`inbox.triggerPrompts.${activeTriggerShortKey}`))}
+        />
+      </View>
       <Text style={{ color: '#d1d5db', fontWeight: '600' }}>{t('inbox.sortingTitle')}</Text>
       <View style={{ gap: 6 }}>
         <Button
@@ -166,7 +186,7 @@ export default function InboxScreen() {
       {isDoNowMode ? (
         <View style={{ gap: 8, backgroundColor: '#17181c', borderRadius: 12, padding: 12 }}>
           <Text style={{ color: '#fff', fontWeight: '700' }}>{t('inbox.doNowTimer')}</Text>
-          <Text style={{ color: '#d1d5db' }}>{doNowSeconds}s</Text>
+          <Text style={{ color: '#d1d5db' }}>{t('inbox.seconds', { count: doNowSeconds })}</Text>
           <Button title={t('inbox.minus30')} onPress={() => setDoNowSeconds((s) => Math.max(0, s - 30))} />
           <Button title={t('inbox.plus30')} onPress={() => setDoNowSeconds((s) => s + 30)} />
           <Button title={t('inbox.markDone')} onPress={markDoNowFinished} />

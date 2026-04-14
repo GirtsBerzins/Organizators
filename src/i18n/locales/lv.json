@@ -43,17 +43,29 @@
     "projectMissingTitle": "Trūkst projekta datu",
     "projectMissingBody": "Projektam jāaizpilda gan gala rezultāts, gan pirmais solis.",
     "doNowTimer": "Dari tagad taimeris",
+    "seconds": "{{count}}s",
     "minus30": "-30s",
     "plus30": "+30s",
     "markDone": "Atzīmēt kā pabeigtu",
+    "addPromptToInbox": "Pievienot šo ideju iesūtnei",
     "quickDoneCount": "Ātri pabeigti: {{count}}",
     "triggers": {
-      "health": "Veselība",
       "work": "Darbs",
-      "finances": "Finanses",
-      "promises": "Solījumi citiem",
-      "home": "Mājas uzturēšana",
-      "unanswered": "Neatbildētas ziņas"
+      "home": "Māja",
+      "health": "Veselība",
+      "relationships": "Attiecības",
+      "commitments": "Saistības",
+      "goals": "Mērķi",
+      "digital": "Digitālais"
+    },
+    "triggerPrompts": {
+      "work": "Darbs: projekti, neatbildēti e-pasti, atskaites, jaunas idejas, klienti",
+      "home": "Māja: remonts, tīrīšana, rēķini, iepirkumi, dārzs",
+      "health": "Veselība: ārsts, zobārsts, vitamīni, sporta zāle, analīzes",
+      "relationships": "Attiecības: draugi, dāvanas, solījumi, randiņi, zvanīt vecākiem",
+      "commitments": "Saistības: parādi, solījumi, neatbildētas ziņas",
+      "goals": "Mērķi: ceļojumi, kursi, jaunas prasmes, hobiji",
+      "digital": "Digitālais: Telegram/WhatsApp ziņas, YouTube saglabātie video"
     }
   },
   "today": {

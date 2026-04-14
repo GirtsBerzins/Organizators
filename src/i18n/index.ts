@@ -10,6 +10,7 @@ const LANGUAGE_KEY = 'app_language_override';
 const SUPPORTED_LANGUAGES = ['en', 'lv', 'ru'] as const;
 type SupportedLanguage = (typeof SUPPORTED_LANGUAGES)[number];
 const resources = { en: { translation: en }, lv: { translation: lv }, ru: { translation: ru } };
+let initPromise: Promise<void> | null = null;
 
 function getSystemLanguage(): SupportedLanguage {
   const locale = getLocales()[0];
@@ -32,30 +33,51 @@ async function getInitialLanguage(): Promise<SupportedLanguage> {
 }
 
 export async function initI18n() {
-  const lng = await getInitialLanguage();
-  if (i18n.isInitialized) {
-    await i18n.changeLanguage(lng);
-    return;
+  if (initPromise) {
+    return initPromise;
   }
 
-  await i18n.use(initReactI18next).init({
-    resources,
-    lng,
-    fallbackLng: 'en',
-    interpolation: {
-      escapeValue: false,
-    },
-  });
+  initPromise = (async () => {
+    const lng = await getInitialLanguage();
+    if (i18n.isInitialized) {
+      if (i18n.language !== lng) {
+        await i18n.changeLanguage(lng);
+      }
+      return;
+    }
+
+    await i18n.use(initReactI18next).init({
+      resources,
+      lng,
+      fallbackLng: 'en',
+      interpolation: {
+        escapeValue: false,
+      },
+      react: {
+        useSuspense: false,
+      },
+    });
+  })();
+
+  return initPromise;
 }
 
 export async function setAppLanguage(language: SupportedLanguage | 'system') {
+  const targetLanguage = language === 'system' ? getSystemLanguage() : language;
+
   if (language === 'system') {
     await AsyncStorage.removeItem(LANGUAGE_KEY);
-    await i18n.changeLanguage(getSystemLanguage());
-    return;
+  } else {
+    await AsyncStorage.setItem(LANGUAGE_KEY, language);
   }
-  await AsyncStorage.setItem(LANGUAGE_KEY, language);
-  await i18n.changeLanguage(language);
+
+  if (i18n.language !== targetLanguage) {
+    await i18n.changeLanguage(targetLanguage);
+  }
+
+  if (!initPromise) {
+    initPromise = Promise.resolve();
+  }
 }
 
 export async function getLanguagePreference() {

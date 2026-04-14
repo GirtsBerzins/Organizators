@@ -11,6 +11,7 @@ interface AppState {
   focusSession?: FocusSession;
   inboxInput: string;
   setInboxInput: (value: string) => void;
+  appendInboxLine: (value: string) => void;
   captureInboxLines: () => void;
   routeInboxItem: (itemId: string, answers: SortingAnswers) => SortingResolution;
   removeItem: (itemId: string) => void;
@@ -29,6 +30,10 @@ export const useAppStore = create<AppState>((set, get) => ({
   quickDoneCount: 0,
   inboxInput: '',
   setInboxInput: (value) => set({ inboxInput: value }),
+  appendInboxLine: (value) =>
+    set((state) => ({
+      inboxInput: state.inboxInput.trim().length ? `${state.inboxInput}\n${value}` : value,
+    })),
   captureInboxLines: () => {
     const lines = get()
       .inboxInput.split('\n')
