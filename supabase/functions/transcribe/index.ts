@@ -10,11 +10,23 @@ type Body = {
   mimeType?: string;
 };
 
+/** Only try another model on “wrong name / not found”. On 429, do not chain — same quota pool, burns RPM. */
 const MODELS = [
   "gemini-2.0-flash-001",
   "gemini-2.0-flash",
   "gemini-2.0-flash-lite",
 ] as const;
+
+function isNotFoundStatus(status: number, raw: string): boolean {
+  if (status === 404) return true;
+  return raw.includes('"status"') && raw.includes("NOT_FOUND");
+}
+
+function isRateLimitedStatus(status: number, raw: string): boolean {
+  if (status === 429) return true;
+  return (raw.includes('"code"') && raw.includes("429")) ||
+    /quota|rate limit|TooManyRequests/i.test(raw);
+}
 
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") {
@@ -83,6 +95,24 @@ Deno.serve(async (req) => {
 
     const raw = await res.text();
     if (!res.ok) {
+      if (isRateLimitedStatus(res.status, raw)) {
+        return new Response(
+          JSON.stringify({
+            error: "rate_limited",
+            detail: `${model} (${res.status}): ${raw.slice(0, 400)}`,
+          }),
+          { status: 502, headers: { ...corsHeaders, "Content-Type": "application/json" } },
+        );
+      }
+      if (!isNotFoundStatus(res.status, raw)) {
+        return new Response(
+          JSON.stringify({
+            error: "gemini_request_failed",
+            detail: `${model} (${res.status}): ${raw.slice(0, 400)}`,
+          }),
+          { status: 502, headers: { ...corsHeaders, "Content-Type": "application/json" } },
+        );
+      }
       errors.push(`${model} (${res.status}): ${raw.slice(0, 300)}`);
       continue;
     }
@@ -99,7 +129,14 @@ Deno.serve(async (req) => {
     }
 
     if (json.error?.message) {
-      errors.push(`${model}: ${json.error.message}`);
+      const em = json.error.message;
+      if (/429|quota|rate limit|TooManyRequests/i.test(em)) {
+        return new Response(
+          JSON.stringify({ error: "rate_limited", detail: `${model}: ${em}` }),
+          { status: 502, headers: { ...corsHeaders, "Content-Type": "application/json" } },
+        );
+      }
+      errors.push(`${model}: ${em}`);
       continue;
     }
 
