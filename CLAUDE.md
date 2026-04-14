@@ -27,7 +27,7 @@ Organizators is a GTD productivity app built with Expo React Native and Supabase
 
 ## Important Files
 - `KANBAN_MVP.md` - project backlog, parallel work tracks, Done log. **Agents:** when you finish work that matches an open item here, mark it `- [x]` (or add a `Done` line) in the same change — single source of truth for tasks.
-- `docs/COPY_PASTE_RUNBOOKS.md` - user preference: safe one-block copy-paste (e.g. Supabase SQL); no secrets in that file.
+- `docs/COPY_PASTE_RUNBOOKS.md` - backup for safe paste blocks; **agents:** deliver the same block in chat first (see `AGENTS.md`); no secrets.
 - `supabase/functions/transcribe/index.ts` - Edge Function: audio base64 → Gemini transcription (`GEMINI_API_KEY` secret). `supabase/config.toml` sets `verify_jwt = false` for MVP.
 - `supabase/functions/process-voice/index.ts` - Storage `voice-dumps` + `pending_voice_jobs`: Gemini JSON tasks, 429 backoff / `failed_retry` (service role; see `supabase/config.toml`).
 - `docs/VOICE_SERVER_PIPELINE.md` - roadmap: Storage upload, job queue, server-side retry, Realtime (next major voice iteration).

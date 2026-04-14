@@ -1,8 +1,9 @@
 # Iekopējamie bloki un piezīmes aģentam
 
-## Lietotāja pieprasījums (Cursor / čati)
+## Lietotāja pieprasījums (Cursor čats = galvenā vieta)
 
-- Ja saturs **nekompromitē** privātumu (nav API atslēgu, `service_role`, `.env` vērtību), aģents lai dod **gatavu vienu iekopējamu bloku** (viena ` ``` ` sekcija), lai dienas beigās nav jāmeklē faili pa rindām.
+- Ja kaut kas **jāielīmē ārējā vietnē** (Supabase, cits rīks) un tas **nav noslēpums**: aģents **vienmēr** ieliek gatavu saturu **šajā čatā** vienā koda blokā (Cursor **Copy** ar vienu klikšķi). Atvēršanas ` ``` ` — **savā rindā**; piemēroti ` ```sql ` / ` ```txt ` utt.
+- Šis fails ir **rezerves / atkārtojums** starp čatiem (`@docs/COPY_PASTE_RUNBOOKS.md`), ne aizstājējs čata blokam.
 - Atslēgas un noslēpumi **nekad** čatā un ne šajā failā — tikai nosaukumi / kur Dashboard iestatīt.
 
 ---

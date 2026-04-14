@@ -10,6 +10,7 @@ Uzturēt fokusu uz 1-2 svarīgākajiem uzdevumiem dienā, samazinot sistēmas tr
 - Ja lietotājs pieprasa "soli pa solim", sniegt tikai **vienu darbību vienā ziņā**.
 - Nākamo darbību dot tikai pēc lietotāja apstiprinājuma (`ok`).
 - Ja lietotājs raksta **"terminālī"**, tas nozīmē: aģentam **jāpārbauda Cursor termināļa izvade** (projekta `terminals` žurnāli / pēdējā komanda), nevis tikai jautā lietotājam pēc teksta.
+- Ja lietotājam kaut kas **jāielīmē citā vietnē** (Supabase SQL Editor, konsoles logs, utml.) un tas **nav noslēpums**: aģents **šajā čatā** iedod **viena koda bloka** formā (atvēršanas ` ``` ` savā rindā), lai Cursor **Copy** kopē ar vienu klikšķi. Papildu atkārtojums drīkst būt `docs/COPY_PASTE_RUNBOOKS.md`, bet **ne tā vietā** par čatu.
 
 ## Galvenie domēna noteikumi
 - `Inbox` ir tikai uztveršanai (head-emptying), nevis ilgstošai glabāšanai.
