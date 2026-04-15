@@ -63,6 +63,9 @@
     "voiceSegmentHint": "Длинная речь делится на сегменты ~20 с перед отправкой (меньше пиковой нагрузки на API).",
     "voiceProcessingPart": "Расшифровка части {{current}} из {{total}}…",
     "voiceRetryWait": "Лимит запросов — короткая пауза и повтор…",
+    "voicePreviewTitle": "Разбитые задачи",
+    "voicePreviewAdd": "Добавить все в inbox",
+    "voicePreviewCancel": "Отмена",
     "triggers": {
       "work": "Работа",
       "home": "Дом",

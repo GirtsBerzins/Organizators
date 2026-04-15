@@ -1,3 +1,4 @@
+import { useMemo } from 'react';
 import { Button, Text, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { Screen } from '../../src/components/Screen';
@@ -11,7 +12,7 @@ export default function FocusScreen() {
   const focusSession = useAppStore((s) => s.focusSession);
   const startFocusSession = useAppStore((s) => s.startFocusSession);
   const endFocusSession = useAppStore((s) => s.endFocusSession);
-  const deepItems = getDeepWorkItems(items);
+  const deepItems = useMemo(() => getDeepWorkItems(items), [items]);
 
   return (
     <Screen title={t('focus.title')} subtitle={t('focus.subtitle')}>

@@ -2,15 +2,22 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { getLocales } from 'expo-localization';
 import i18n from 'i18next';
 import { initReactI18next } from 'react-i18next';
-import en from './locales/en.json';
-import lv from './locales/lv.json';
-import ru from './locales/ru.json';
 
 const LANGUAGE_KEY = 'app_language_override';
 const SUPPORTED_LANGUAGES = ['en', 'lv', 'ru'] as const;
 type SupportedLanguage = (typeof SUPPORTED_LANGUAGES)[number];
-const resources = { en: { translation: en }, lv: { translation: lv }, ru: { translation: ru } };
 let initPromise: Promise<void> | null = null;
+
+async function loadLocale(lng: SupportedLanguage) {
+  switch (lng) {
+    case 'lv':
+      return (await import('./locales/lv.json')).default;
+    case 'ru':
+      return (await import('./locales/ru.json')).default;
+    default:
+      return (await import('./locales/en.json')).default;
+  }
+}
 
 function getSystemLanguage(): SupportedLanguage {
   const locale = getLocales()[0];
@@ -46,8 +53,9 @@ export async function initI18n() {
       return;
     }
 
+    const translation = await loadLocale(lng);
     await i18n.use(initReactI18next).init({
-      resources,
+      resources: { [lng]: { translation } },
       lng,
       fallbackLng: 'en',
       interpolation: {
@@ -69,6 +77,11 @@ export async function setAppLanguage(language: SupportedLanguage | 'system') {
     await AsyncStorage.removeItem(LANGUAGE_KEY);
   } else {
     await AsyncStorage.setItem(LANGUAGE_KEY, language);
+  }
+
+  if (!i18n.hasResourceBundle(targetLanguage, 'translation')) {
+    const translation = await loadLocale(targetLanguage);
+    i18n.addResourceBundle(targetLanguage, 'translation', translation);
   }
 
   if (i18n.language !== targetLanguage) {

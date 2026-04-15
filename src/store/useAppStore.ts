@@ -13,6 +13,7 @@ interface AppState {
   setInboxInput: (value: string) => void;
   appendInboxLine: (value: string) => void;
   captureInboxLines: () => void;
+  addInboxItems: (titles: string[]) => void;
   routeInboxItem: (itemId: string, answers: SortingAnswers) => SortingResolution;
   removeItem: (itemId: string) => void;
   setItemEnergyLevel: (itemId: string, energyLevel: EnergyLevel) => void;
@@ -53,6 +54,20 @@ export const useAppStore = create<AppState>((set, get) => ({
     }));
 
     set((state) => ({ items: [...newItems, ...state.items], inboxInput: '' }));
+  },
+  addInboxItems: (titles) => {
+    const now = new Date().toISOString();
+    const newItems = titles.filter(Boolean).map((title, idx) => ({
+      id: `inbox-${Date.now()}-${idx}`,
+      title: title.trim(),
+      bucket: 'inbox' as const,
+      type: 'task' as const,
+      status: 'active' as const,
+      createdAt: now,
+      focusLevel: 'normal' as const,
+      energyLevel: 'Low Brain Power' as const,
+    }));
+    set((state) => ({ items: [...newItems, ...state.items] }));
   },
   routeInboxItem: (itemId, answers) => {
     const resolution = resolveBucketFromAnswers(answers);

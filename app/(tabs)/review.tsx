@@ -1,8 +1,11 @@
+import { useMemo } from 'react';
 import { Alert, Button, Text, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { Screen } from '../../src/components/Screen';
 import { getReviewLabels, scheduleDefaultReviews } from '../../src/features/review/reviewScheduler';
 import { useAppStore } from '../../src/store/useAppStore';
+
+const WEEK_MS = 7 * 24 * 60 * 60 * 1000;
 
 export default function ReviewScreen() {
   const { t } = useTranslation();
@@ -10,14 +13,13 @@ export default function ReviewScreen() {
   const items = useAppStore((s) => s.items);
   const projects = useAppStore((s) => s.projects);
   const moveIncompleteByDays = useAppStore((s) => s.moveIncompleteByDays);
-  const completedThisWeek = items.filter((item) => {
-    if (item.status !== 'completed') {
-      return false;
-    }
-    const created = new Date(item.createdAt).getTime();
-    return created >= Date.now() - 7 * 24 * 60 * 60 * 1000;
-  }).length;
-  const stalledCount = projects.filter((p) => p.isStalled).length;
+  const completedThisWeek = useMemo(() => {
+    const cutoff = Date.now() - WEEK_MS;
+    return items.filter(
+      (item) => item.status === 'completed' && new Date(item.createdAt).getTime() >= cutoff,
+    ).length;
+  }, [items]);
+  const stalledCount = useMemo(() => projects.filter((p) => p.isStalled).length, [projects]);
 
   const schedule = async () => {
     try {

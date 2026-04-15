@@ -1,3 +1,4 @@
+import { memo } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { Item } from '../types';
@@ -6,7 +7,7 @@ interface TaskCardProps {
   item: Item;
 }
 
-export function TaskCard({ item }: TaskCardProps) {
+export const TaskCard = memo(function TaskCard({ item }: TaskCardProps) {
   const { t } = useTranslation();
   const energyKey = item.energyLevel === 'High Brain Power' ? 'taskMeta.energy.high' : 'taskMeta.energy.low';
 
@@ -18,7 +19,7 @@ export function TaskCard({ item }: TaskCardProps) {
       </Text>
     </View>
   );
-}
+});
 
 const styles = StyleSheet.create({
   card: { backgroundColor: '#17181c', borderRadius: 12, padding: 12, gap: 4 },

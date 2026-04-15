@@ -1,4 +1,4 @@
-import { PropsWithChildren } from 'react';
+import { memo, PropsWithChildren } from 'react';
 import { SafeAreaView, ScrollView, StyleSheet, Text, View } from 'react-native';
 
 interface ScreenProps extends PropsWithChildren {
@@ -6,7 +6,7 @@ interface ScreenProps extends PropsWithChildren {
   subtitle?: string;
 }
 
-export function Screen({ title, subtitle, children }: ScreenProps) {
+export const Screen = memo(function Screen({ title, subtitle, children }: ScreenProps) {
   return (
     <SafeAreaView style={styles.safe}>
       <ScrollView style={styles.scroll} contentContainerStyle={styles.container}>
@@ -16,7 +16,7 @@ export function Screen({ title, subtitle, children }: ScreenProps) {
       </ScrollView>
     </SafeAreaView>
   );
-}
+});
 
 const styles = StyleSheet.create({
   safe: { flex: 1, backgroundColor: '#0b0b0c' },

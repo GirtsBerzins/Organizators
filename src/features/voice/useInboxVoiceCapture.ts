@@ -8,10 +8,10 @@ import { transcribeAudioChunks } from '../../lib/transcribeClient';
 
 export type VoicePhase = 'idle' | 'recording' | 'transcribing';
 
-/** ~20 s segmenti — mazāka vienreizēja slodze uz Gemini. */
-const SEGMENT_MS = 20_000;
-/** Maks. automātisko nogriešanu skaits; pēc tam tikai Stop. */
-const MAX_AUTO_SEGMENT_ROLLS = 3;
+/** ~30 s segmenti — viens pieprasījums lielākajai daļai ierunājumu. */
+const SEGMENT_MS = 30_000;
+/** Maks. automātisko nogriešanu skaits; samazināts lai taupītu Gemini kvotas. */
+const MAX_AUTO_SEGMENT_ROLLS = 1;
 
 function mimeFromUri(uri: string): string {
   const u = uri.toLowerCase();
@@ -26,7 +26,7 @@ async function sleep(ms: number): Promise<void> {
 }
 
 export function useInboxVoiceCapture(
-  mergeTranscript: (text: string) => void,
+  onTasksReady: (tasks: string[]) => void,
   t: TFunction,
 ): {
   phase: VoicePhase;
@@ -65,7 +65,7 @@ export function useInboxVoiceCapture(
 
   const startFreshRecording = useCallback(async () => {
     const recording = new Audio.Recording();
-    await recording.prepareToRecordAsync(Audio.RecordingOptionsPresets.HIGH_QUALITY);
+    await recording.prepareToRecordAsync(Audio.RecordingOptionsPresets.LOW_QUALITY);
     await recording.startAsync();
     recordingRef.current = recording;
   }, []);
@@ -151,8 +151,7 @@ export function useInboxVoiceCapture(
   }, [clearRollInterval, onSegmentTick, phase, startFreshRecording, supported, t]);
 
   const stopAndTranscribe = useCallback(async () => {
-    const rec = recordingRef.current;
-    if (!rec || phase !== 'recording') {
+    if (!recordingActiveRef.current || phase !== 'recording') {
       return;
     }
 
@@ -200,17 +199,17 @@ export function useInboxVoiceCapture(
 
       if ('error' in result) {
         const combined = `${result.error}${result.detail ?? ''}`;
-        if (/429|"code"\s*:\s*429|quota|rate limit|rate-limit/i.test(combined)) {
+        if (/429|quota|rate.limit/i.test(combined)) {
           throw new Error(t('inbox.voiceQuotaBody'));
         }
         const detail = result.detail ? `\n${result.detail}` : '';
         throw new Error(`${result.error}${detail}`);
       }
 
-      mergeTranscript(result.text.trim());
+      onTasksReady(result.tasks);
     } catch (e) {
       const msg = e instanceof Error ? e.message : String(e);
-      if (/429|"code"\s*:\s*429|quota|rate limit|rate-limit/i.test(msg)) {
+      if (/429|quota|rate.limit/i.test(msg)) {
         Alert.alert(t('inbox.voiceErrorTitle'), t('inbox.voiceQuotaBody'));
       } else {
         Alert.alert(t('inbox.voiceErrorTitle'), msg);
@@ -220,7 +219,7 @@ export function useInboxVoiceCapture(
       setVoiceProgressLine(null);
       setPhase('idle');
     }
-  }, [clearRollInterval, finalizeRecordingToSegment, mergeTranscript, phase, t]);
+  }, [clearRollInterval, finalizeRecordingToSegment, onTasksReady, phase, t]);
 
   return { phase, supported, voiceProgressLine, startRecording, stopAndTranscribe };
 }

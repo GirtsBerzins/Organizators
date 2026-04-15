@@ -63,6 +63,9 @@
     "voiceSegmentHint": "Longer speech is split into ~20s segments before sending (fewer spikes to the API).",
     "voiceProcessingPart": "Transcribing part {{current}} / {{total}}…",
     "voiceRetryWait": "Rate limit hit, pausing briefly and retrying…",
+    "voicePreviewTitle": "Split tasks",
+    "voicePreviewAdd": "Add all to inbox",
+    "voicePreviewCancel": "Cancel",
     "triggers": {
       "work": "Work",
       "home": "Home",

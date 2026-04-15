@@ -63,6 +63,9 @@
     "voiceSegmentHint": "Garāka runa tiek sadalīta ~20 s segmentos pirms nosūtīšanas (mazāki vienreizējie pieprasījumi).",
     "voiceProcessingPart": "Transkribē daļu {{current}} no {{total}}…",
     "voiceRetryWait": "Īslaicīgs limits — uzgaidu un mēģinu vēlreiz…",
+    "voicePreviewTitle": "Sadalītie uzdevumi",
+    "voicePreviewAdd": "Pievienot visu inboxam",
+    "voicePreviewCancel": "Atcelt",
     "triggers": {
       "work": "Darbs",
       "home": "Māja",

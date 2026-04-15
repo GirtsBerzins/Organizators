@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { Alert, Button, ScrollView, Text, TextInput, View } from 'react-native';
+import { Alert, Button, Modal, ScrollView, Text, TouchableOpacity, TextInput, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { Screen } from '../../src/components/Screen';
 import { TaskCard } from '../../src/components/TaskCard';
@@ -36,14 +36,13 @@ export default function InboxScreen() {
   const captureInboxLines = useAppStore((s) => s.captureInboxLines);
   const appendInboxLine = useAppStore((s) => s.appendInboxLine);
   const addProject = useAppStore((s) => s.addProject);
+  const addInboxItems = useAppStore((s) => s.addInboxItems);
   const removeItem = useAppStore((s) => s.removeItem);
   const inboxInput = useAppStore((s) => s.inboxInput);
   const setInboxInput = useAppStore((s) => s.setInboxInput);
-  const mergeVoiceTranscript = useCallback((text: string) => {
-    const prev = useAppStore.getState().inboxInput;
-    setInboxInput(prev.trim() ? `${prev.trim()}\n${text}` : text);
-  }, [setInboxInput]);
-  const voice = useInboxVoiceCapture(mergeVoiceTranscript, t);
+  const [pendingTasks, setPendingTasks] = useState<string[] | null>(null);
+  const onTasksReady = useCallback((tasks: string[]) => setPendingTasks(tasks), []);
+  const voice = useInboxVoiceCapture(onTasksReady, t);
   const routeInboxItem = useAppStore((s) => s.routeInboxItem);
   const items = useAppStore((s) => s.items);
   const quickDoneCount = useAppStore((s) => s.quickDoneCount);
@@ -217,6 +216,32 @@ export default function InboxScreen() {
       {inboxItems.map((item) => (
         <TaskCard key={item.id} item={item} />
       ))}
+
+      <Modal visible={pendingTasks !== null} transparent animationType="slide">
+        <View style={{ flex: 1, justifyContent: 'flex-end', backgroundColor: 'rgba(0,0,0,0.6)' }}>
+          <View style={{ backgroundColor: '#17181c', borderTopLeftRadius: 20, borderTopRightRadius: 20, padding: 20, gap: 12 }}>
+            <Text style={{ color: '#fff', fontSize: 18, fontWeight: '700' }}>{t('inbox.voicePreviewTitle')}</Text>
+            {(pendingTasks ?? []).map((task, idx) => (
+              <View key={idx} style={{ flexDirection: 'row', alignItems: 'center', gap: 10, backgroundColor: '#1f2937', borderRadius: 10, padding: 10 }}>
+                <Text style={{ color: '#fff', flex: 1 }}>{task}</Text>
+                <TouchableOpacity onPress={() => setPendingTasks((prev) => prev?.filter((_, i) => i !== idx) ?? null)}>
+                  <Text style={{ color: '#ef4444', fontSize: 18, fontWeight: '700' }}>✕</Text>
+                </TouchableOpacity>
+              </View>
+            ))}
+            <Button
+              title={t('inbox.voicePreviewAdd')}
+              onPress={() => {
+                if (pendingTasks && pendingTasks.length > 0) {
+                  addInboxItems(pendingTasks);
+                }
+                setPendingTasks(null);
+              }}
+            />
+            <Button title={t('inbox.voicePreviewCancel')} onPress={() => setPendingTasks(null)} color="#6b7280" />
+          </View>
+        </View>
+      </Modal>
     </Screen>
   );
 }
